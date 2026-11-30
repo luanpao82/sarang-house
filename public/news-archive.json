@@ -1,5 +1,49 @@
 [
   {
+    "date": "2026-11-30",
+    "titleEn": "Paying more for insurance and getting less | Editorial",
+    "titleKr": "보험료는 더 내고 보장은 더 줄어든다",
+    "summaryEn": "Paying more for insurance and getting less | Editorial Sun Sentinel",
+    "summaryKr": "보험료는 계속 오르는데 보장 범위는 줄어드는 현실을 비판한 사설입니다. 민간 보험에 의존하는 한인 가정과 소규모 자영업자에게는 실질적인 의료 접근성 저하로 이어질 수 있다는 우려를 담고 있습니다.",
+    "tag": "Healthcare",
+    "tagKr": "건강보험",
+    "url": "https://www.sun-sentinel.com/2026/11/30/paying-more-for-insurance-and-getting-less-editorial/",
+    "source": "sun-sentinel.com"
+  },
+  {
+    "date": "2026-11-30",
+    "titleEn": "American Hunger Games",
+    "titleKr": "미국판 헝거 게임",
+    "summaryEn": "American Hunger Games Paul Krugman | Substack",
+    "summaryKr": "제목만으로는 세부 내용을 확인하기 어렵지만, 미국 사회의 경제적 불평등과 생존 경쟁을 비판적으로 다룬 글로 보입니다. 생활비 부담이 큰 이민자 가정에게 특히 와닿는 주제입니다.",
+    "tag": "News",
+    "tagKr": "뉴스",
+    "url": "https://paulkrugman.substack.com/p/american-hunger-games",
+    "source": "paulkrugman.substack.com"
+  },
+  {
+    "date": "2026-11-30",
+    "titleEn": "Immigration advocates say deportations leave citizen children parentless in USA",
+    "titleKr": "강제 추방이 미국 시민권자 자녀를 고아처럼 남기고 있다",
+    "summaryEn": "Immigration advocates say deportations leave citizen children parentless in USA National Catholic Reporter",
+    "summaryKr": "이민 옹호 단체들은 추방 조치로 부모가 떠나면서 미국 시민권을 가진 자녀들이 보호자 없이 남겨지는 사례가 늘고 있다고 주장합니다. 혼합 신분 가정의 아이들이 정서적, 경제적 위기에 놓일 수 있다는 점에서 이민 정책이 가족 전체에 미치는 영향을 보여줍니다.",
+    "tag": "Immigration",
+    "tagKr": "이민",
+    "url": "https://www.ncronline.org/news/immigration-advocates-say-deportations-leave-citizen-children-parentless-usa",
+    "source": "ncronline.org"
+  },
+  {
+    "date": "2026-11-30",
+    "titleEn": "ObamaCare premiums — Skyrocket Up to 20x for Korean-American Enrollees",
+    "titleKr": "오바마케어 보험료 최대 20배 급등, 한인 가입자 직격",
+    "summaryEn": "ObamaCare premiums — Skyrocket Up to 20x for Korean-American Enrollees The Korea Daily",
+    "summaryKr": "오바마케어(ACA) 보험료가 한인 가입자들을 중심으로 최대 20배까지 오를 수 있다는 보도입니다. 건강보험 가입을 유지하기 어려워지는 이민자 가정에게는 의료비 부담이 크게 늘어날 수 있어, 보험 조건을 미리 점검할 필요가 있습니다.",
+    "tag": "News",
+    "tagKr": "뉴스",
+    "url": "https://en.koreadaily.com/obamacare-premiums-skyrocket-korean-american-enrollees/",
+    "source": "en.koreadaily.com"
+  },
+  {
     "date": "2026-11-28",
     "titleEn": "Boca Raton's FAU Receives $10 Million Gift to Transform K-12 Education, Expand Student Research",
     "titleKr": "Boca Raton's FAU Receives $10 Million Gift to Transform K-12 Education, Expand Student Research",
