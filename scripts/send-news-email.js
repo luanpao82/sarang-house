@@ -15,9 +15,22 @@ const NEWSLETTER_DIR = path.join(__dirname, '..', 'public', 'newsletter');
 const SUBSCRIBERS_XLSX = path.join(__dirname, 'subscribers.xlsx');
 
 const GMAIL_USER = 'saranghouse.orlando@gmail.com';
-const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD || 'xblm ijdh gzvn nizx';
+// Secrets come from the environment or the git-ignored .env at the repo root.
+const ENV_FILE = path.join(__dirname, '..', '.env');
+if (fs.existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
+const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
+if (!GMAIL_APP_PASSWORD) {
+  console.error('GMAIL_APP_PASSWORD is not set (expected in the environment or in .env).');
+  process.exit(1);
+}
 
 const SITE_URL = 'https://sarang-house.vercel.app';
+const TEST_MODE = process.argv.includes('--test');
+const TEST_RECIPIENT = process.env.NEWS_TEST_RECIPIENT;
+if (TEST_MODE && !TEST_RECIPIENT) {
+  console.error('--test needs NEWS_TEST_RECIPIENT (environment or .env).');
+  process.exit(1);
+}
 
 function getDateStr() {
   const d = new Date();
@@ -206,7 +219,8 @@ async function main() {
   console.log(`뉴스레터 저장: newsletter/${dateStr}-kr.html, newsletter/${dateStr}-en.html`);
 
   // 이메일은 한국어 버전 발송 (상단에 English 전환 버튼 포함)
-  const recipients = getRecipients();
+  const recipients = TEST_MODE ? [TEST_RECIPIENT] : getRecipients();
+  if (TEST_MODE) console.log('⚡ 테스트 모드: 수신자 →', TEST_RECIPIENT);
   const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },

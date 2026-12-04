@@ -1,11 +1,11 @@
 const { execSync } = require('child_process');
+const { chromium } = require('playwright');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
 const NEWS_FILE = path.join(__dirname, '..', 'public', 'news.json');
 const ARCHIVE_FILE = path.join(__dirname, '..', 'public', 'news-archive.json');
-const MAX_NEWS = 5;
 const IMMIGRATION_COUNT = 2;
 const FLORIDA_COUNT = 3;
 
@@ -27,6 +27,16 @@ const FLORIDA_QUERIES = [
 function getToday() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function isToday(pubDate) {
+  if (!pubDate) return true; // pubDate 없으면 통과 (필터 불가)
+  const d = new Date(pubDate);
+  if (isNaN(d.getTime())) return true;
+  const today = new Date();
+  return d.getFullYear() === today.getFullYear() &&
+    d.getMonth() === today.getMonth() &&
+    d.getDate() === today.getDate();
 }
 
 function classifyTag(title, snippet) {
@@ -99,24 +109,24 @@ function isDuplicate(existing, title) {
   });
 }
 
-// Extract key terms from title (remove stop words, get meaningful words)
+const STOP_WORDS = new Set([
+  'the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+  'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could',
+  'should', 'may', 'might', 'can', 'shall', 'to', 'of', 'in', 'for',
+  'on', 'with', 'at', 'by', 'from', 'as', 'into', 'about', 'after',
+  'before', 'between', 'under', 'over', 'and', 'but', 'or', 'not',
+  'no', 'nor', 'so', 'yet', 'both', 'each', 'its', 'it', 'this',
+  'that', 'these', 'those', 'here', 'there', 'how', 'why', 'what',
+  'when', 'where', 'who', 'whom', 'which', 'new', 'says', 'say',
+  'said', 'amid', 'also', 'more', 'than', 'some', 'all', 'any',
+  'up', 'out', 'now', 'just', 'get', 'got', 'back',
+]);
+
 function extractKeyTerms(title) {
-  const stopWords = new Set([
-    'the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
-    'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could',
-    'should', 'may', 'might', 'can', 'shall', 'to', 'of', 'in', 'for',
-    'on', 'with', 'at', 'by', 'from', 'as', 'into', 'about', 'after',
-    'before', 'between', 'under', 'over', 'and', 'but', 'or', 'not',
-    'no', 'nor', 'so', 'yet', 'both', 'each', 'its', 'it', 'this',
-    'that', 'these', 'those', 'here', 'there', 'how', 'why', 'what',
-    'when', 'where', 'who', 'whom', 'which', 'new', 'says', 'say',
-    'said', 'amid', 'also', 'more', 'than', 'some', 'all', 'any',
-    'up', 'out', 'now', 'just', 'get', 'got', 'back', 'over',
-  ]);
   return title.toLowerCase()
     .replace(/[^a-z0-9\s]/g, '')
     .split(/\s+/)
-    .filter(w => w.length > 2 && !stopWords.has(w));
+    .filter(w => w.length > 2 && !STOP_WORDS.has(w));
 }
 
 // Check if a new title covers the same topic as any existing article
@@ -147,6 +157,50 @@ function fetchUrl(url) {
     req.on('error', reject);
     req.setTimeout(15000, () => { req.destroy(); reject(new Error('Timeout')); });
   });
+}
+
+// Playwright로 Google News URL → 실제 기사 URL 해소 (일괄 처리)
+async function resolveGoogleNewsUrls(articles) {
+  const needsResolve = articles.filter(a => a.url.includes('news.google.com'));
+  if (needsResolve.length === 0) return;
+
+  console.log(`\n  Resolving ${needsResolve.length} Google News URLs...`);
+  const browser = await chromium.launch({
+    headless: true,
+    channel: 'chrome',
+    args: ['--disable-blink-features=AutomationControlled'],
+  });
+  const context = await browser.newContext({
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  });
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+  });
+
+  // 병렬 처리로 속도 향상
+  await Promise.all(needsResolve.map(async (article) => {
+    try {
+      const page = await context.newPage();
+      await page.goto(article.url, { waitUntil: 'load', timeout: 20000 });
+      for (let i = 0; i < 3; i++) {
+        await page.waitForTimeout(2000);
+        if (!page.url().includes('news.google.com')) break;
+      }
+      const finalUrl = page.url();
+      await page.close();
+      if (!finalUrl.includes('news.google.com')) {
+        article.url = finalUrl;
+        try { article.source = extractSource(finalUrl); } catch {}
+        console.log(`    ✓ ${article.titleEn.substring(0, 45)}... → ${new URL(finalUrl).hostname}`);
+      } else {
+        console.log(`    ✗ ${article.titleEn.substring(0, 45)}... (해소 실패)`);
+      }
+    } catch (e) {
+      console.log(`    ✗ ${article.titleEn.substring(0, 45)}... (${e.message.substring(0, 30)})`);
+    }
+  }));
+
+  await browser.close();
 }
 
 function parseRssItems(xml) {
@@ -181,31 +235,32 @@ function parseRssItems(xml) {
   return items;
 }
 
+const CLAUDE_BIN = `${process.env.HOME}/.local/bin/claude`;
+
 function translateWithClaude(articles) {
-  const prompt = `You are a Korean translator for Sarang House, a Korean American community organization in Florida. Translate the following news articles for Korean-speaking immigrants. For each article, provide:
-1. A Korean title (natural, not literal translation)
-2. A Korean summary (2-3 sentences, explaining the news and its impact on immigrant communities)
-
-Articles:
-${articles.map((a, i) => `[${i + 1}] Title: ${a.titleEn}\nSummary: ${a.summaryEn}`).join('\n\n')}
-
-Respond in this exact JSON format (no markdown, no code blocks):
-[${articles.map((_, i) => `{"titleKr": "한국어 제목 ${i + 1}", "summaryKr": "한국어 요약 ${i + 1}"}`).join(', ')}]`;
+  // Compact prompt: title only (RSS summary is just "title + source"), short JSON keys.
+  const prompt = `한국계 미국인 커뮤니티(플로리다) 뉴스레터. 영어 헤드라인을 한국어로. JSON 배열만 출력(코드블록 X). 키: t=자연스러운 한국어 제목, s=2-3문장 한국어 요약(이민자에 미치는 영향 포함).
+${articles.map((a, i) => `${i + 1}. ${a.titleEn}`).join('\n')}`;
 
   try {
     const result = execSync(
-      `/opt/homebrew/bin/claude -p ${JSON.stringify(prompt)} --model haiku`,
+      `${JSON.stringify(CLAUDE_BIN)} -p ${JSON.stringify(prompt)} --model haiku`,
       { encoding: 'utf-8', timeout: 60000, maxBuffer: 1024 * 1024 }
     ).trim();
-    // Extract JSON array from response
     const jsonMatch = result.match(/\[[\s\S]*\]/);
-    if (jsonMatch) {
-      return JSON.parse(jsonMatch[0]);
+    if (!jsonMatch) {
+      console.error(`  Translation error: no JSON array in response (got: ${result.slice(0, 200)})`);
+      return null;
     }
+    const arr = JSON.parse(jsonMatch[0]);
+    return arr.map(o => ({
+      titleKr: o.t || o.titleKr,
+      summaryKr: o.s || o.summaryKr,
+    }));
   } catch (e) {
     console.error(`  Translation error: ${e.message}`);
+    return null;
   }
-  return null;
 }
 
 async function fetchArticles(queries, maxCount, label, allCollected, maxPerQuery = maxCount) {
@@ -216,7 +271,7 @@ async function fetchArticles(queries, maxCount, label, allCollected, maxPerQuery
     let addedThisQuery = 0;
     console.log(`  Searching: "${query}"...`);
     try {
-      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query + ' when:7d')}&hl=en-US&gl=US&ceid=US:en`;
+      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query + ' when:1d')}&hl=en-US&gl=US&ceid=US:en`;
       const xml = await fetchUrl(rssUrl);
       const items = parseRssItems(xml);
       console.log(`    Found ${items.length} results`);
@@ -224,6 +279,7 @@ async function fetchArticles(queries, maxCount, label, allCollected, maxPerQuery
       for (const item of items) {
         if (articles.length >= maxCount || addedThisQuery >= perQueryLimit) break;
         if (!item.title || !item.link) continue;
+        if (!isToday(item.pubDate)) continue;
         if (isDuplicate(allCollected, item.title) || isDuplicate(articles, item.title)) continue;
         if (isSameTopic(allCollected, item.title) || isSameTopic(articles, item.title)) {
           console.log(`    [SKIP] 유사 주제: ${item.title.substring(0, 50)}...`);
@@ -276,6 +332,9 @@ async function fetchArticles(queries, maxCount, label, allCollected, maxPerQuery
     console.log('\nNo new articles found.');
     return;
   }
+
+  // Google News URL → 실제 기사 URL 해소
+  await resolveGoogleNewsUrls(allArticles);
 
   // Translate to Korean using claude CLI
   console.log(`\nTranslating ${allArticles.length} articles to Korean...`);

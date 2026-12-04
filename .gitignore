@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# subscriber list (personal info, never commit)
+/scripts/subscribers.xlsx
+/scripts/subscribers.json
+/scripts/subscribers.js
+
+# daily news pipeline logs
+/scripts/daily-news.log
+/scripts/daily-news-error.log
+
+# local preview screenshots
+/html-preview-*.png
+/preview-*.png
+
+# old news-report prototype (not part of the site)
+/daily-report/
