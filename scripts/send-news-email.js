@@ -229,12 +229,14 @@ async function main() {
   try {
     const info = await transporter.sendMail({
       from: `"사랑의집 Sarang House" <${GMAIL_USER}>`,
-      to: recipients.join(', '),
+      // Subscribers go in bcc so they never see each other's addresses.
+      to: GMAIL_USER,
+      bcc: recipients,
       subject: `📰 오늘의 뉴스 — ${getDateLabel('kr')}`,
       html: krHtml,
     });
     console.log(`이메일 발송 완료: ${info.messageId}`);
-    console.log(`수신자: ${recipients.join(', ')}`);
+    console.log(`수신자: ${recipients.length}명 (bcc)`);
   } catch (e) {
     console.error('이메일 발송 실패:', e.message);
     process.exit(1);

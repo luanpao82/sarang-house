@@ -1,4 +1,4 @@
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const https = require('https');
 const fs = require('fs');
@@ -237,30 +237,54 @@ function parseRssItems(xml) {
 
 const CLAUDE_BIN = `${process.env.HOME}/.local/bin/claude`;
 
+// Runs the claude CLI directly (no shell, so "$" and backticks in headlines stay intact)
+// and in safe mode, so the user's personal CLAUDE.md, plugins, hooks and MCP servers
+// are not loaded into a job that only needs a translation.
+const TRANSLATE_SYSTEM_PROMPT = 'You are a translator for a Korean American community newsletter. Always answer in Korean, and output only the JSON array that was asked for, with no other text.';
+const TRANSLATE_ATTEMPTS = 2;
+
+function runClaudeTranslate(prompt) {
+  return execFileSync(
+    CLAUDE_BIN,
+    ['-p', prompt, '--model', 'haiku', '--safe-mode', '--tools', '',
+      '--no-session-persistence', '--system-prompt', TRANSLATE_SYSTEM_PROMPT],
+    { encoding: 'utf-8', timeout: 90000, maxBuffer: 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }
+  ).trim();
+}
+
 function translateWithClaude(articles) {
   // Compact prompt: title only (RSS summary is just "title + source"), short JSON keys.
   const prompt = `한국계 미국인 커뮤니티(플로리다) 뉴스레터. 영어 헤드라인을 한국어로. JSON 배열만 출력(코드블록 X). 키: t=자연스러운 한국어 제목, s=2-3문장 한국어 요약(이민자에 미치는 영향 포함).
 ${articles.map((a, i) => `${i + 1}. ${a.titleEn}`).join('\n')}`;
 
-  try {
-    const result = execSync(
-      `${JSON.stringify(CLAUDE_BIN)} -p ${JSON.stringify(prompt)} --model haiku`,
-      { encoding: 'utf-8', timeout: 60000, maxBuffer: 1024 * 1024 }
-    ).trim();
-    const jsonMatch = result.match(/\[[\s\S]*\]/);
-    if (!jsonMatch) {
-      console.error(`  Translation error: no JSON array in response (got: ${result.slice(0, 200)})`);
-      return null;
+  for (let attempt = 1; attempt <= TRANSLATE_ATTEMPTS; attempt++) {
+    try {
+      const result = runClaudeTranslate(prompt);
+      const jsonMatch = result.match(/\[[\s\S]*\]/);
+      if (!jsonMatch) {
+        console.error(`  Translation error (attempt ${attempt}): no JSON array in response (got: ${result.slice(0, 200)})`);
+        continue;
+      }
+      const arr = JSON.parse(jsonMatch[0]);
+      if (!Array.isArray(arr) || arr.length !== articles.length) {
+        console.error(`  Translation error (attempt ${attempt}): expected ${articles.length} items, got ${Array.isArray(arr) ? arr.length : typeof arr}`);
+        continue;
+      }
+      return arr.map(o => ({
+        titleKr: o.t || o.titleKr,
+        summaryKr: o.s || o.summaryKr,
+      }));
+    } catch (e) {
+      // The CLI reports most failures on stdout, so log both streams, not just the command line.
+      const reason = e.code === 'ETIMEDOUT' ? 'timed out' : `exit ${e.status}`;
+      const out = String(e.stdout || '').trim().slice(0, 300);
+      const err = String(e.stderr || '').trim().slice(0, 300);
+      console.error(`  Translation error (attempt ${attempt}): ${reason}; ${(e.message || '').split('\n')[0].slice(0, 80)}`);
+      if (out) console.error(`    stdout: ${out}`);
+      if (err) console.error(`    stderr: ${err}`);
     }
-    const arr = JSON.parse(jsonMatch[0]);
-    return arr.map(o => ({
-      titleKr: o.t || o.titleKr,
-      summaryKr: o.s || o.summaryKr,
-    }));
-  } catch (e) {
-    console.error(`  Translation error: ${e.message}`);
-    return null;
   }
+  return null;
 }
 
 async function fetchArticles(queries, maxCount, label, allCollected, maxPerQuery = maxCount) {
