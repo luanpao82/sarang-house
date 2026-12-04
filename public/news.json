@@ -1,46 +1,57 @@
 [
   {
-    "date": "2026-12-03",
-    "titleEn": "Trump’s Shrinking US Is a Warning to Europe",
-    "titleKr": "Trump’s Shrinking US Is a Warning to Europe",
-    "summaryEn": "Trump’s Shrinking US Is a Warning to Europe Bloomberg.com",
-    "summaryKr": "Trump’s Shrinking US Is a Warning to Europe Bloomberg.com",
+    "date": "2026-12-04",
+    "titleEn": "Busan turns to foreign residents to offset shrinking workforce",
+    "titleKr": "부산, 감소하는 노동인구를 메우기 위해 외국인 주민에 눈 돌려",
+    "summaryEn": "Busan turns to foreign residents to offset shrinking workforce The Korea Times",
+    "summaryKr": "부산시가 인구 감소와 노동력 부족에 대응하기 위해 외국인 거주자를 적극 유치하는 방향으로 정책을 전환하고 있습니다. 이는 외국인 노동자와 그 가족의 지역 정착 지원과 고용 기회가 늘어날 수 있음을 뜻합니다. 구체적인 정책 내용은 원문 기사에서 확인하시기 바랍니다.",
     "tag": "News",
     "tagKr": "뉴스",
-    "url": "https://www.bloomberg.com/news/newsletters/2026-12-03/shrinking-population-in-trump-s-us-is-a-warning-to-europe",
-    "source": "bloomberg.com"
+    "url": "https://www.koreatimes.co.kr/southkorea/society/20261204/busan-turns-to-foreign-residents-to-offset-shrinking-workforce",
+    "source": "koreatimes.co.kr"
   },
   {
-    "date": "2026-12-03",
-    "titleEn": "Map: Sanctuary Cities, Counties, and States",
-    "titleKr": "Map: Sanctuary Cities, Counties, and States",
-    "summaryEn": "Map: Sanctuary Cities, Counties, and States Center for Immigration Studies",
-    "summaryKr": "Map: Sanctuary Cities, Counties, and States Center for Immigration Studies",
-    "tag": "News",
-    "tagKr": "뉴스",
-    "url": "https://cis.org/Map-Sanctuary-Cities-Counties-and-States",
-    "source": "cis.org"
-  },
-  {
-    "date": "2026-12-03",
-    "titleEn": "Uncovered: Florida homeowners were promised cheaper insurance. Here’s why they didn’t get it",
-    "titleKr": "Uncovered: Florida homeowners were promised cheaper insurance. Here’s why they didn’t get it",
-    "summaryEn": "Uncovered: Florida homeowners were promised cheaper insurance. Here’s why they didn’t get it Sun Sentinel",
-    "summaryKr": "Uncovered: Florida homeowners were promised cheaper insurance. Here’s why they didn’t get it Sun Sentinel",
-    "tag": "Healthcare",
-    "tagKr": "건강보험",
-    "url": "https://www.sun-sentinel.com/2026/12/03/uncovered-florida-homeowners-were-promised-cheaper-insurance-heres-why-they-didnt-get-it/",
-    "source": "sun-sentinel.com"
-  },
-  {
-    "date": "2026-12-03",
-    "titleEn": "Pinellas superintendent Hendrick named top leader by education foundations",
-    "titleKr": "Pinellas superintendent Hendrick named top leader by education foundations",
-    "summaryEn": "Pinellas superintendent Hendrick named top leader by education foundations Tampa Bay Times",
-    "summaryKr": "Pinellas superintendent Hendrick named top leader by education foundations Tampa Bay Times",
+    "date": "2026-12-04",
+    "titleEn": "US Publishes List of 100+ Universities for Foreign Students",
+    "titleKr": "미국, 외국인 학생을 받는 대학 100여 곳의 목록 공개",
+    "summaryEn": "US Publishes List of 100+ Universities for Foreign Students Wisevoter",
+    "summaryKr": "미국 정부가 외국인 학생을 받을 수 있는 100여 개 대학의 목록을 발표했습니다. 유학을 준비하는 학생과 가족에게 실질적인 선택지를 제공하는 자료로, 한인 유학생과 학부모가 대학을 고를 때 참고할 만합니다.",
     "tag": "Education",
     "tagKr": "교육",
-    "url": "https://www.tampabay.com/news/education/2026/12/03/pinellas-superintendent-hendrick-named-top-leader-by-education-foundations/",
+    "url": "https://wisevoter.com/world/2026/12/04/us-list-universities-authorized-foreign-students",
+    "source": "wisevoter.com"
+  },
+  {
+    "date": "2026-12-04",
+    "titleEn": "Trump’s expired tariffs face suit for $31 billion in refunds",
+    "titleKr": "만료된 트럼프 관세, 310억 달러 환급 소송 직면",
+    "summaryEn": "Trump’s expired tariffs face suit for $31 billion in refunds Times West Virginian",
+    "summaryKr": "만료된 트럼프 행정부의 관세에 대해 약 310억 달러의 환급을 요구하는 소송이 제기되었습니다. 관세를 부담했던 수입업체와 소상공인에게 환급 여부가 중요한 쟁점이 되며, 관세가 물가와 수입 원자재 비용에 미친 영향을 가늠하는 계기가 될 수 있습니다.",
+    "tag": "Policy",
+    "tagKr": "정책",
+    "url": "https://www.timeswv.com/news/business/trump-s-expired-tariffs-face-suit-for-31-billion-in-refunds/article_016ae63c-6cd3-4d81-87bd-bc03c88d77e2.html",
+    "source": "timeswv.com"
+  },
+  {
+    "date": "2026-12-04",
+    "titleEn": "Examining Short-Term Limited-Duration Health Plans in 2026",
+    "titleKr": "2026년 단기 한정 건강보험 상품 살펴보기",
+    "summaryEn": "Examining Short-Term Limited-Duration Health Plans in 2026 KFF",
+    "summaryKr": "2026년 현재 단기 한정 건강보험(STLDI) 상품의 특징과 보장 범위를 짚어보는 기사입니다. 보험료는 저렴하지만 보장 범위가 제한적일 수 있어, 건강보험 가입이 어려운 이민자, 프리랜서, 자영업자는 가입 전 약관과 보장 제외 항목을 꼼꼼히 확인해야 합니다.",
+    "tag": "Healthcare",
+    "tagKr": "건강보험",
+    "url": "https://www.kff.org/patient-consumer-protections/examining-short-term-limited-duration-health-plans-in-2026/",
+    "source": "KFF"
+  },
+  {
+    "date": "2026-12-04",
+    "titleEn": "Who will lead Florida’s education policy debate? The field is taking shape",
+    "titleKr": "플로리다 교육 정책 논쟁을 이끌 사람은 누구인가? 주자 구도 윤곽 드러나",
+    "summaryEn": "Who will lead Florida’s education policy debate? The field is taking shape Tampa Bay Times",
+    "summaryKr": "플로리다의 차기 교육 정책 논쟁을 주도할 인물들의 윤곽이 드러나고 있습니다. 교육 정책은 공립학교 운영, 이중언어 교육, 학비 지원 등에 직접 영향을 미치므로, 한인 가정과 영어 학습자(ESL) 학생을 둔 이민자 가정도 주목할 필요가 있습니다.",
+    "tag": "Policy",
+    "tagKr": "정책",
+    "url": "https://www.tampabay.com/news/education/2026/12/04/who-will-lead-floridas-education-policy-debate-field-is-taking-shape/",
     "source": "tampabay.com"
   }
 ]
