@@ -1,35 +1,57 @@
 [
   {
-    "date": "2026-12-12",
-    "titleEn": "This Week in Immigration: December 11, 2026",
-    "titleKr": "이번 주 이민 소식 (2026년 12월 11일)",
-    "summaryEn": "This Week in Immigration: December 11, 2026 Boundless Immigration",
-    "summaryKr": "이번 주 이민 정책과 관련된 주요 소식을 모아 전하는 주간 브리핑입니다. 구체적인 변경 사항은 원문에서 확인이 필요합니다. 체류, 비자, 취업 등 이민자 가정에 영향을 줄 수 있는 내용을 미리 살펴보는 데 도움이 됩니다.",
+    "date": "2026-12-14",
+    "titleEn": "Opinion | Remember Jacky Liang – and honour the Asian-American experience",
+    "titleKr": "오피니언 | 재키 량을 기억하고, 아시아계 미국인의 경험을 존중하자",
+    "summaryEn": "Opinion | Remember Jacky Liang – and honour the Asian-American experience South China Morning Post",
+    "summaryKr": "이 오피니언 칼럼은 재키 량을 기억하며 아시아계 미국인이 겪은 경험을 되새기고 존중해야 한다고 촉구합니다. 이민자 공동체에게는 사회가 아시아계의 목소리와 삶을 얼마나 진지하게 다루는지를 돌아보게 하는 글입니다.",
     "tag": "News",
     "tagKr": "뉴스",
-    "url": "https://www.boundless.com/blog/boundless-weekly-immigration-news",
-    "source": "boundless.com"
+    "url": "https://www.scmp.com/opinion/world-opinion/article/3377868/remember-jacky-liang-and-honour-asian-american-experience",
+    "source": "scmp.com"
   },
   {
-    "date": "2026-12-12",
-    "titleEn": "Takeaways from Tallahassee — Done deal",
-    "titleKr": "탈라하시에서 얻은 교훈 — 확정된 사안",
-    "summaryEn": "Takeaways from Tallahassee — Done deal Florida Politics",
-    "summaryKr": "플로리다 주도 탈라하시에서 진행된 주 의회 논의의 핵심 내용을 정리한 기사로 보입니다. '확정된 사안'이라는 표현으로 보아 주 차원의 정책이 결정된 것으로 해석됩니다. 이민자 가정에도 영향이 있을 수 있으니 자세한 내용은 원문을 확인하시기 바랍니다.",
+    "date": "2026-12-14",
+    "titleEn": "Deferred Action for Childhood Arrivals (DACA) | Meaning, Renewal, Requirements, & Dreamers",
+    "titleKr": "DACA(아동기 입국자 추방유예 프로그램): 의미, 갱신, 자격 요건, 그리고 드리머",
+    "summaryEn": "Deferred Action for Childhood Arrivals (DACA) | Meaning, Renewal, Requirements, & Dreamers Britannica",
+    "summaryKr": "DACA는 어린 시절 부모를 따라 미국에 들어와 체류 자격이 없는 청년들에게 일시적인 추방 유예를 제공하는 제도입니다. 기사는 제도의 의미와 갱신 절차, 자격 요건을 정리하고 있어, 드리머(Dreamers)로 불리는 해당 청년들과 가족에게 실질적인 안내가 됩니다. 정책 변화에 따라 갱신 일정과 요건을 미리 확인하는 것이 중요합니다.",
     "tag": "News",
     "tagKr": "뉴스",
-    "url": "https://floridapolitics.com/archives/836854-takeaways-from-tallahassee-done-deal/",
-    "source": "floridapolitics.com"
+    "url": "https://www.britannica.com/event/DACA",
+    "source": "britannica.com"
   },
   {
-    "date": "2026-12-12",
-    "titleEn": "Citizens will require policyholders to get flood insurance",
-    "titleKr": "시티즌스, 보험 가입자에게 홍수보험 가입 의무화 예정",
-    "summaryEn": "Citizens will require policyholders to get flood insurance Tampa Bay Times",
-    "summaryKr": "플로리다 주 정부 운영 보험사인 시티즌스 프로퍼티 보험이 가입자에게 홍수보험 가입을 요구할 계획이라는 내용입니다. 허리케인과 홍수 피해가 잦은 플로리다에서는 주민들의 추가 보험료 부담이 커질 수 있습니다. 소득이 낮거나 영어에 익숙하지 않은 이민자 가정은 제도를 이해하고 비용을 감당하는 데 어려움을 겪을 수 있습니다.",
+    "date": "2026-12-14",
+    "titleEn": "Some Florida cities may heed the call to end agreements with ICE",
+    "titleKr": "플로리다 일부 도시, ICE와의 협약 종료 요구에 응할 가능성",
+    "summaryEn": "Some Florida cities may heed the call to end agreements with ICE WGCU",
+    "summaryKr": "일부 플로리다 도시들이 이민세관단속국(ICE)과의 협약을 끝내라는 요구에 따를 수 있다는 소식입니다. 지역 경찰의 이민 단속 협력이 줄어들면 이민자 가정의 불안이 완화될 수 있지만, 주 정부와의 갈등이 커질 가능성도 있습니다.",
+    "tag": "Immigration",
+    "tagKr": "이민",
+    "url": "https://www.wgcu.org/government-politics/2026-12-14/some-florida-cities-may-heed-call-end-agreements-with-ice",
+    "source": "wgcu.org"
+  },
+  {
+    "date": "2026-12-14",
+    "titleEn": "Florida vs. NY: Medicaid coverage in an era of work requirements | Column",
+    "titleKr": "플로리다 vs. 뉴욕: 근로 요건 시대의 메디케이드 보장",
+    "summaryEn": "Florida vs. NY: Medicaid coverage in an era of work requirements | Column Tampa Bay Times",
+    "summaryKr": "이 칼럼은 플로리다와 뉴욕의 메디케이드 보장 정책을 비교하며, 근로 요건이 도입되는 상황에서 저소득층의 의료 접근성을 살펴봅니다. 이민자 가정은 이미 메디케이드 자격에 제한이 많은 경우가 많아, 근로 요건 강화는 의료 보장 공백을 더 키울 수 있습니다.",
     "tag": "Healthcare",
     "tagKr": "건강보험",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPd3JyOXN4aEFKQzJydjdObkVmdUpxMkoyWGR6NjJJSlBfMVVZTUgxNmgxZ2FKQVA5V2NkekM3SU9BSmNyLXBEc24zNWlCc1U2cGhuanNBY0tfUjJkRWFfa2FmRUpHUHRNdGt1dGg0dENMT3lWUTZSY1hndjFrZGdDYXpqdUpvb3lSbGpFQXFYdFU4TmhkTEQ1ZUNvaWNzVnlVdF9NYlFkUlNpckxLWXV3Ylg3Vk1zQmtpRTNj?oc=5",
-    "source": "Tampa Bay Times"
+    "url": "https://www.tampabay.com/viewpoints/2026/12/14/florida-medicaid-expansion-work-requirements-new-york/",
+    "source": "tampabay.com"
+  },
+  {
+    "date": "2026-12-14",
+    "titleEn": "Threatening weather prompts shortened school day around Tampa Bay",
+    "titleKr": "악천후 우려로 탬파베이 지역 학교 수업 단축",
+    "summaryEn": "Threatening weather prompts shortened school day around Tampa Bay Tampa Bay Times",
+    "summaryKr": "악천후가 예상되면서 탬파베이 일대 학교들이 수업 시간을 줄여 운영한다는 소식입니다. 맞벌이 가정이나 이민 가정은 갑작스러운 하교 시간에 자녀 돌봄을 구하기 어려울 수 있어, 학교 공지를 미리 확인하는 것이 필요합니다.",
+    "tag": "Education",
+    "tagKr": "교육",
+    "url": "https://www.tampabay.com/news/education/2026/12/14/threatening-weather-prompts-shortened-school-day-around-tampa-bay/",
+    "source": "tampabay.com"
   }
 ]
